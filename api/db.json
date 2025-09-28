@@ -1,0 +1,52 @@
+{
+  "users": [
+    {
+      "name": "Anil Sidhu",
+      "age": "30",
+      "email": "anil123@gmail.com",
+      "id": "2f14"
+    },
+    {
+      "name": "Sam",
+      "age": "22",
+      "email": "sam923@gmail.com",
+      "id": "1ba1"
+    },
+    {
+      "name": "Ram",
+      "age": "29",
+      "email": "ram89123@gmail.com",
+      "id": "3c89"
+    },
+    {
+      "name": "Janu Meri",
+      "age": "65",
+      "email": "janu78123@yahop.com",
+      "id": "0333"
+    },
+    {
+      "name": "Ari",
+      "age": "24",
+      "email": "ari25123@gmail.com",
+      "id": "2a78"
+    },
+    {
+      "id": "3cdc",
+      "name": "anil",
+      "age": 31,
+      "email": "abc123@gmail.com"
+    },
+    {
+      "id": "fcfd",
+      "name": "Tej",
+      "age": "15",
+      "email": "tej123@gmail.com"
+    },
+    {
+      "id": "a215",
+      "name": "tyu",
+      "age": "354",
+      "email": "qwe@gmail.com"
+    }
+  ]
+}

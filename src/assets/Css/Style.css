@@ -1,0 +1,19 @@
+.heading{
+    color: aqua;
+}
+.img_val{
+    width: 200px;
+}
+.user {
+    border: 3px solid blue;
+    width: 200px;
+    box-shadow: 2px 2px 2px 2px pink;
+    margin: 10px;
+}
+.text{
+    padding: 10px;
+}
+.phone{
+    display: flex;
+    flex-wrap: wrap;
+}
