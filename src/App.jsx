@@ -1,39 +1,63 @@
-import React, { use } from 'react'
-import { Suspense } from 'react';
+import React, { useOptimistic } from 'react'
+import { useEffect } from 'react';
+import { useState } from 'react'
+import { Prev } from 'react-bootstrap/esm/PageItem';
 
-
-const fetchData =fetch("https://dummyjson.com/user").then((response)=>response.json());
-
-const hello =fetchData;
 
 function App() {
+
+  const [skill,setSkills]=useState([])
+  const [name,setName]=useState("");
+  const [optSkills,setOptSkills]=useOptimistic(skill)
+  
+
+  useEffect(()=>{
+    userSkills();
+  },[])
+
+const userSkills =async()=>{
+let response =await fetch("http://localhost:3000/slills")
+response =await response.json()
+setSkills(response)
+}
+
+function sleep (ms){
+  return new Promise(res=>setTimeout(res,ms))
+}
+const addSkills =async()=>{
+  const id =Math.random()*10 
+  setOptSkills((prev)=>[...prev,{name,id}]) 
+  let response= await fetch("http://localhost:3000/slills",{
+    method :"post",
+    body :JSON.stringify({name ,id })
+  });
+     await sleep(3000)
+  response =await response.json()
+
+  console.log("apple",response);
+  
+  if(response){
+  userSkills();
+}
+}
+
   return (
     <div>
-      <h1>Calling  use API</h1>
-<Suspense fallback={<p>Loding....</p>}> <User value={hello} /></Suspense>
+      <form action={addSkills}>
+      <h1>Use Optimistic  Hook </h1>
+
+      <input type="text" onChange={(e)=>setName(e.target.value)} placeholder='Enter The Skills ' name="" id="" /><br /><br />  
+      <button >Add</button>
+      </form>
+       {
+        optSkills.map((item, index) => (
+          <div key={index}>{item.name}</div>
+        ))
+      }
+
+
     </div>
   )
 }
 
-export default App
-
-const User =({value})=>{
-  const tirth =use(value);
-  // console.log(tirth.users);
-  
-
-return(
-  <div>
-    <h1>New componemt </h1>
-    {
-      tirth?.users.map((tej,index)=>(
-       <div key={index}>
-        <h3>{tej.firstName}</h3>
-         <h3>{tej.age}</h3>
-       </div>
-      ))
-    }
-  </div>
-)
-}
-
+export default App;
